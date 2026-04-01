@@ -17,7 +17,7 @@ export default function RefreshButton({ title, onPress }: RefreshButtonProps) {
 const styles = StyleSheet.create({
     reloadButton: {
         alignSelf: 'flex-start',
-        marginTop: 10,
+        margin: 10,
         padding: 10,
         backgroundColor: '#007bff',
         borderRadius: 5
@@ -25,5 +25,6 @@ const styles = StyleSheet.create({
 
     text: {
         color: "white",
-        fontSize: 16,}
+        fontSize: 16,
+    }
 });

@@ -84,7 +84,9 @@ const index = () => {
   // rendering data
   return (
   <View style={styles.container}>
-    <View style={{height: '5%', backgroundColor: 'rgb(0, 59, 252)'}} />
+    <View style={{height: '5%', backgroundColor: 'rgb(0, 59, 252)'}}>
+      <Text style={{color: 'white', fontSize: 20, fontWeight: 'bold', textAlign: 'center', paddingVertical: 10}}>Employee List</Text>
+    </View>
     {/* <TouchableOpacity onPress={() => {
         setError(false);
         setLoading(true);
