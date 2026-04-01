@@ -22,6 +22,11 @@ const index = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
 
+  // Function to filter employees by salary
+  function RichEmployees(employee: Employee) {
+    return employee.employee_salary > 500000;
+  }
+
   // Fetching data from API
   const fetchEmployees = async () => {
     try {
@@ -102,7 +107,8 @@ const index = () => {
       }} />
 
     <FlatList<Employee>
-        data={employees}
+        // data={employees}
+        data={employees.filter(RichEmployees)}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
         <View style={styles.card}>
@@ -131,6 +137,14 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
+
+    card: {
+        backgroundColor: 'rgb(194, 194, 194)',
+        padding: 15,
+        marginVertical: 5,
+        marginHorizontal: 10,
+        borderRadius: 7
+    }
 })
 
 export default index
