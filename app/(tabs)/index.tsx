@@ -27,6 +27,19 @@ const index = () => {
     return employee.employee_salary > 500000;
   }
 
+  // Function to give card color based on age
+  function AgeColor(item: Employee) {
+    if (item.employee_age >= 50) {
+      return 'rgb(127, 253, 127)';
+    } else if (item.employee_age >= 40) {
+      return 'rgb(255, 241, 111)';
+    } else if (item.employee_age >= 30) {
+      return 'rgb(110, 125, 255)';
+    } else if (item.employee_age >= 20) {
+      return 'rgb(241, 133, 113)';
+    }
+  }
+
   // Fetching data from API
   const fetchEmployees = async () => {
     try {
@@ -111,7 +124,7 @@ const index = () => {
         data={employees.filter(RichEmployees)}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-        <View style={styles.card}>
+        <View style={[styles.card, {backgroundColor: AgeColor(item)}]}>
           <Text>
             Name: <Text>{item.employee_name}</Text>
           </Text>
@@ -139,7 +152,7 @@ const styles = StyleSheet.create({
     },
 
     card: {
-        backgroundColor: 'rgb(194, 194, 194)',
+        backgroundColor: "lightgray",
         padding: 15,
         marginVertical: 5,
         marginHorizontal: 10,
