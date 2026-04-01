@@ -1,5 +1,6 @@
+import RefreshButton from '@/components/buttons/RefreshButton';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Text, View, StyleSheet } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
 // Employee data shape
 type Employee = {
@@ -55,11 +56,20 @@ const index = () => {
 
   // Error
   if (error) {
-    return (
-        <View style={styles.center}>
-        <Text>Failed to load data</Text>
-        </View>
-    );
+    // return (
+    //     <View style={styles.center}>
+    //     <Text>Failed to load data</Text>
+    //     <RefreshButton title="Refresh data" onPress={() => {
+    //         setError(false);
+    //         setLoading(true);
+    //         fetchEmployees();
+    //       }} />
+
+    //     </View>
+    // );
+    setError(false);
+    setLoading(true);
+    fetchEmployees();
   }
 
   // No data
@@ -72,21 +82,53 @@ const index = () => {
   }
 
   // rendering data
-  <FlatList<Employee>
-      data={employees}
-      keyExtractor={(item) => item.id.toString()}
-      renderItem={({ item }) => (
-      <View style={styles.card}>
-        <Text>
-          Name: <Text>{item.employee_name}</Text>
-        </Text>
-      </View>
-      )}
-  />
+  return (
+  <View style={styles.container}>
+    <View style={{height: '5%', backgroundColor: 'rgb(0, 59, 252)'}} />
+    {/* <TouchableOpacity onPress={() => {
+        setError(false);
+        setLoading(true);
+        fetchEmployees();
+      }}>
+      <Text>Refresh data</Text>
+    </TouchableOpacity> */}
+
+    <RefreshButton title="Refresh data" onPress={() => {
+        setError(false);
+        setLoading(true);
+        fetchEmployees();
+      }} />
+
+    <FlatList<Employee>
+        data={employees}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+        <View style={styles.card}>
+          <Text>
+            Name: <Text>{item.employee_name}</Text>
+          </Text>
+          <Text>
+            Salary: <Text>{item.employee_salary}</Text>
+          </Text>
+          <Text>
+            Age: <Text>{item.employee_age}</Text>
+          </Text>
+        </View>
+        )}
+    />
+  </View>
+    )
 }
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1
+    },
 
+    center: {
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
 })
 
 export default index
